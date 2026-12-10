@@ -9,8 +9,7 @@ public class UI_Methods
 
   public static void DisplayPlayer(string playerOne, string playerTwo)
   {
-    Console.WriteLine(
-      $"Hello there. you will be player {playerOne}. PC will be player {playerTwo}. Let's get started!");
+    Console.WriteLine($"Hello there. you will be player {playerOne}. PC will be player {playerTwo}. Let's get started!");
   }
 
   public static void DisplaySymbolChoices(string crossSymbol, string circleSymbol)
@@ -18,20 +17,14 @@ public class UI_Methods
     Console.WriteLine($"Choose between the symbols {crossSymbol} or {circleSymbol}");
   }
 
-  public static string EnterSymbol()
+  public static void ValidateSymbol(string crossSymbol, string circleSymbol)
   {
     Console.WriteLine("Please enter your symbol of choice: ");
     string symbol = Console.ReadLine().ToUpper();
-    return symbol;
-  }
-
-  public static void ValidateSymbol(string crossSymbol, string circleSymbol)
-  {
-    string symbol = EnterSymbol();
     while (symbol != crossSymbol && symbol != circleSymbol)
     {
       Console.WriteLine($"Invalid symbol. Please choose either {crossSymbol} or {circleSymbol}.");
-      symbol = EnterSymbol();
+      symbol = Console.ReadLine().ToUpper();
     }
 
     if (symbol == crossSymbol)
